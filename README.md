@@ -4,7 +4,7 @@ Parametric 3D CAD model, kerf-aware lumber stock optimizer, and assembly cut-lis
 
 ## Default Design Highlights
 - **Footprint:** `16'-0"` front/back eave walls × `12'-0"` left/right gable walls.
-- **Boxed Floor Platform:** Ground-contact `PT 2x8` perimeter band/end joists with `16"` OC joists, staggered mid-span blocking, and staggered `3/4"` `4'×8'` tongue-and-groove subfloor panels (configurable to `2x6` on `PT 4x4` skids or `2x10`).
+- **Boxed Floor Platform:** Ground-contact `PT 2x6` perimeter band/end joists sitting directly on the leveled gravel/concrete pad (`6-1/4"` total deck height) with `16"` OC joists, staggered mid-span blocking, and staggered `3/4"` `4'×8'` tongue-and-groove subfloor panels.
 - **8' Stick-Framed Walls:** `2x4` framing on `16"` OC using standard `92-5/8"` precut studs (`8'-1 1/8"` wall height), 3-stud California corners, and interlocking double top plates.
 - **Front Wall Openings:** Centered `64" × 78"` rough opening for custom double doors, flanked symmetrically by two window rough openings (default `26" × 38"` placeholders—update anytime), all framed with king studs, jack studs, and 2-ply `2x6` headers.
 - **Gable Roof (`6/12` Pitch):** `2x6` common rafters at `16"` OC with birdsmouth seat/heel cuts, spliced `2x8` ridge board, `2x4` collar ties, `8"` eave & gable overhangs with barge rafters and ladder lookouts, `1x6` fascia/rake trim, and `1/2"` roof sheathing.

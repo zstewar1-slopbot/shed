@@ -33,8 +33,8 @@ def main() -> None:
         "--joist-size",
         type=str,
         default=None,
-        choices=["2x6", "2x8", "2x10", "2x12"],
-        help="Floor joist nominal size (default: 2x8)",
+        choices=["2x4", "2x6", "2x8", "2x10", "2x12"],
+        help="Floor joist nominal size (default: 2x6)",
     )
     parser.add_argument(
         "--use-skids",

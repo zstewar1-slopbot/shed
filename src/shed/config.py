@@ -20,7 +20,7 @@ class ShedConfig:
     depth_in: float = 144.0  # 12'-0" (gable end walls)
 
     # Floor framing (fully boxed perimeter sitting directly on gravel/concrete pad)
-    floor_joist_size: str = "2x8"  # PT 2x8 (1.5" x 7.25")
+    floor_joist_size: str = "2x6"  # PT 2x6 (1.5" x 5.5") with continuous pad bearing
     floor_joist_spacing_in: float = 16.0
     floor_midspan_blocking: bool = True  # Row of 2x8 blocking at mid-span to prevent twist/bounce
     subfloor_thickness_in: float = 0.75  # 3/4" T&G plywood or OSB
