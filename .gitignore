@@ -1,0 +1,12 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+dist/
+build/
+*.egg-info/
+
+# Generated CAD outputs
+exports/
+out/
