@@ -43,6 +43,10 @@ class RoughOpening:
 @dataclass(frozen=True)
 class WallsAssembly:
     framing: list[Part]
+    front_framing: list[Part]
+    back_framing: list[Part]
+    left_framing: list[Part]
+    right_framing: list[Part]
     siding: list[Part]
     trim: list[Part]
     z_wall_top: float
@@ -872,69 +876,62 @@ def build_walls(cfg: ShedConfig, z_subfloor_top: float, bom: BomCollector) -> Wa
             ]
         )
 
-    framing: list[Part] = []
-
     # Front wall (16' full width, Y in [0, 3.5])
-    framing.extend(
-        _frame_wall(
-            cfg=cfg,
-            bom=bom,
-            assembly_name="Front Wall",
-            axis="X",
-            v_origin=0.0,
-            interior_on_max_v=True,
-            u_start=0.0,
-            u_end=cfg.width_in,
-            upper_plate_u0=stud_w,
-            upper_plate_u1=cfg.width_in - stud_w,
-            total_building_span=cfg.width_in,
-            z_subfloor=z_subfloor_top,
-            california_corners=True,
-            openings=front_openings,
-        )
+    front_framing = _frame_wall(
+        cfg=cfg,
+        bom=bom,
+        assembly_name="Front Wall",
+        axis="X",
+        v_origin=0.0,
+        interior_on_max_v=True,
+        u_start=0.0,
+        u_end=cfg.width_in,
+        upper_plate_u0=stud_w,
+        upper_plate_u1=cfg.width_in - stud_w,
+        total_building_span=cfg.width_in,
+        z_subfloor=z_subfloor_top,
+        california_corners=True,
+        openings=front_openings,
     )
 
     # Back wall (16' full width, Y in [140.5, 144.0])
-    framing.extend(
-        _frame_wall(
-            cfg=cfg,
-            bom=bom,
-            assembly_name="Back Wall",
-            axis="X",
-            v_origin=cfg.depth_in - stud_w,
-            interior_on_max_v=False,
-            u_start=0.0,
-            u_end=cfg.width_in,
-            upper_plate_u0=stud_w,
-            upper_plate_u1=cfg.width_in - stud_w,
-            total_building_span=cfg.width_in,
-            z_subfloor=z_subfloor_top,
-            california_corners=True,
-            openings=[],
-        )
+    back_framing = _frame_wall(
+        cfg=cfg,
+        bom=bom,
+        assembly_name="Back Wall",
+        axis="X",
+        v_origin=cfg.depth_in - stud_w,
+        interior_on_max_v=False,
+        u_start=0.0,
+        u_end=cfg.width_in,
+        upper_plate_u0=stud_w,
+        upper_plate_u1=cfg.width_in - stud_w,
+        total_building_span=cfg.width_in,
+        z_subfloor=z_subfloor_top,
+        california_corners=True,
+        openings=[],
     )
 
     # Left & Right 12' gable walls (nestled between Front & Back walls, Y in [3.5, 140.5])
+    side_lists: dict[str, list[Part]] = {}
     for x0, name in [(0.0, "Left Gable Wall"), (cfg.width_in - stud_w, "Right Gable Wall")]:
-        framing.extend(
-            _frame_wall(
-                cfg=cfg,
-                bom=bom,
-                assembly_name=name,
-                axis="Y",
-                v_origin=x0,
-                interior_on_max_v=(x0 == 0.0),
-                u_start=stud_w,
-                u_end=cfg.depth_in - stud_w,
-                upper_plate_u0=0.0,
-                upper_plate_u1=cfg.depth_in,
-                total_building_span=cfg.depth_in,
-                z_subfloor=z_subfloor_top,
-                california_corners=False,
-                openings=[],
-            )
+        side_parts = _frame_wall(
+            cfg=cfg,
+            bom=bom,
+            assembly_name=name,
+            axis="Y",
+            v_origin=x0,
+            interior_on_max_v=(x0 == 0.0),
+            u_start=stud_w,
+            u_end=cfg.depth_in - stud_w,
+            upper_plate_u0=0.0,
+            upper_plate_u1=cfg.depth_in,
+            total_building_span=cfg.depth_in,
+            z_subfloor=z_subfloor_top,
+            california_corners=False,
+            openings=[],
         )
-        framing.extend(
+        side_parts.extend(
             _frame_gable_end(
                 cfg=cfg,
                 roof=roof_metrics,
@@ -943,6 +940,11 @@ def build_walls(cfg: ShedConfig, z_subfloor_top: float, bom: BomCollector) -> Wa
                 x0=x0,
             )
         )
+        side_lists[name] = side_parts
+
+    left_framing = side_lists["Left Gable Wall"]
+    right_framing = side_lists["Right Gable Wall"]
+    framing = [*front_framing, *back_framing, *left_framing, *right_framing]
 
     # Exterior T1-11 siding overlaps down over the floor rim joist (from Z=0 up to wall top)
     siding, trim = _build_exterior_siding_and_trim(
@@ -957,6 +959,10 @@ def build_walls(cfg: ShedConfig, z_subfloor_top: float, bom: BomCollector) -> Wa
 
     return WallsAssembly(
         framing=framing,
+        front_framing=front_framing,
+        back_framing=back_framing,
+        left_framing=left_framing,
+        right_framing=right_framing,
         siding=siding,
         trim=trim,
         z_wall_top=z_wall_top,

@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+import tempfile
+
 from shed import ShedConfig, build_shed
+from shed.blueprints import export_blueprint_sheets
 
 
 def _aabbs_overlap(bb1, bb2, eps: float = 0.02) -> bool:
@@ -53,4 +57,8 @@ def test_parametric_window_and_skid_variants() -> None:
 if __name__ == "__main__":
     test_zero_framing_collisions()
     test_parametric_window_and_skid_variants()
-    print("All 3D framing collision and parametric tests passed!")
+    with tempfile.TemporaryDirectory() as tmp:
+        sheets = export_blueprint_sheets(build_shed(), Path(tmp))
+        assert len(sheets) == 4
+        assert all(p.exists() and p.stat().st_size > 5000 for p in sheets.values())
+    print("All 3D framing collision, blueprint, and parametric tests passed!")

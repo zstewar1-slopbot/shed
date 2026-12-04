@@ -146,8 +146,30 @@ def export_all_outputs(model: ShedModel, out_dir: Path) -> dict[str, Path]:
     export_svg_drawing(model.framing_compound, framing_svg, view_port_origin=(320.0, -380.0, 230.0))
     paths["framing_svg"] = framing_svg
 
+    barge_rafters = [p for p in model.roof.framing if "barge" in p.label.lower()]
+    exterior_shell = Compound(
+        label="ShedExteriorShell",
+        children=[
+            copy.copy(p)
+            for p in [
+                *model.floor.framing[:2],
+                *model.floor.sheathing[:2],
+                *model.walls.siding,
+                *model.walls.trim,
+                *model.doors.panels,
+                *model.doors.trim,
+                *barge_rafters,
+                *model.roof.sheathing,
+                *model.roof.trim,
+            ]
+        ],
+    )
     complete_svg = out_dir / "shed_complete_iso.svg"
-    export_svg_drawing(model.complete_compound, complete_svg, view_port_origin=(320.0, -380.0, 230.0))
+    export_svg_drawing(exterior_shell, complete_svg, view_port_origin=(320.0, -380.0, 230.0))
     paths["complete_svg"] = complete_svg
+
+    from .blueprints import export_blueprint_sheets
+
+    paths.update(export_blueprint_sheets(model, out_dir))
 
     return paths

@@ -34,6 +34,10 @@ uv run shed --door-open-deg 30
 Or edit defaults directly in `src/shed/config.py`.
 
 ## Generated Outputs (`exports/`)
+- `blueprints/sheet_A1_elevations_and_plan.svg` — Orthographic Roof Plan, Front Elevation, Right Gable Elevation, 3D Isometric & Key Schedule.
+- `blueprints/sheet_S1_front_back_wall_framing.svg` — Isolated Front & Back Wall stick-framing blueprints with header/opening dimensions.
+- `blueprints/sheet_S2_gable_and_roof_section.svg` — Isolated Side Gable Wall framing & typical `6/12` birdsmouth rafter/collar-tie cross-section.
+- `blueprints/sheet_S3_floor_and_doors_framing.svg` — Boxed `PT 2x6` floor framing plan & custom anti-sag double-door details.
 - `materials_and_cut_list.md` — Stock lumber shopping list (bin-packed into `92-5/8"` precuts and `8'`/`10'`/`12'`/`16'` boards), `4'×8'` sheet goods, roofing/hardware, and per-assembly cut sheets.
 - `cut_list.csv` — Spreadsheet-friendly cut list.
 - `shed_framing.step` / `shed_framing.glb` / `shed_framing_iso.svg` — Bare structural stick-framing assembly.
